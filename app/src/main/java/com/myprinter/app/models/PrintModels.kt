@@ -107,65 +107,63 @@ data class PrintSettings(
 }
 
 sealed class PrinterDestination : Parcelable {
-    object Pdf : PrinterDestination() {
-        override fun describeContents(): Int = 0
-        override fun writeToParcel(dest: Parcel, flags: Int) {
-            dest.writeInt(0)
+
+    override fun describeContents(): Int = 0
+    override fun writeToParcel(dest: Parcel, flags: Int) {
+        dest.writeString(PrinterManager.toJson(this).toString())
+    }
+
+    companion object {
+        @JvmField
+        val CREATOR = object : Parcelable.Creator<PrinterDestination> {
+            override fun createFromParcel(parcel: Parcel): PrinterDestination =
+                PrinterManager.fromJson(org.json.JSONObject(parcel.readString() ?: "{}"))
+            override fun newArray(size: Int): Array<PrinterDestination?> = arrayOfNulls(size)
         }
     }
+
+    /** Save as PDF file. */
+    data object Pdf : PrinterDestination()
+
+    /** Android system print dialog (Mopria, HP Print Service Plugin, Canon/Epson plugins...). */
+    data object SystemPrint : PrinterDestination()
 
     data class Usb(
         val deviceName: String,
         val manufacturerName: String?,
         val productName: String?,
         val vendorId: Int,
-        val productId: Int
-    ) : PrinterDestination() {
-        override fun describeContents(): Int = 0
-        override fun writeToParcel(dest: Parcel, flags: Int) {
-            dest.writeInt(1)
-            dest.writeString(deviceName)
-            dest.writeString(manufacturerName)
-            dest.writeString(productName)
-            dest.writeInt(vendorId)
-            dest.writeInt(productId)
-        }
-    }
+        val productId: Int,
+        /** AUTO, ZJS, PCL, POSTSCRIPT, ESCPOS */
+        val language: String = "AUTO",
+        /** Thermal printers only: printable width in dots (384 = 58 mm, 576 = 80 mm). */
+        val thermalWidthDots: Int = 576
+    ) : PrinterDestination()
 
-    object WifiPlaceholder : PrinterDestination() {
-        override fun describeContents(): Int = 0
-        override fun writeToParcel(dest: Parcel, flags: Int) {
-            dest.writeInt(2)
-        }
-    }
+    data class Wifi(
+        val name: String,
+        val host: String,
+        val port: Int,
+        /** "ipp" (driverless IPP Everywhere / AirPrint / Mopria) or "raw" (JetDirect port 9100) */
+        val protocol: String,
+        val ippPath: String = "/ipp/print",
+        /** raw only: PCL or POSTSCRIPT */
+        val language: String = "PCL"
+    ) : PrinterDestination()
 
-    object BluetoothPlaceholder : PrinterDestination() {
-        override fun describeContents(): Int = 0
-        override fun writeToParcel(dest: Parcel, flags: Int) {
-            dest.writeInt(3)
-        }
-    }
+    data class Bluetooth(
+        val name: String,
+        val address: String,
+        /** 384 = 58 mm, 576 = 80 mm, 832 = 4 inch */
+        val widthDots: Int = 384
+    ) : PrinterDestination()
 
-    companion object {
-        @JvmField
-        val CREATOR = object : Parcelable.Creator<PrinterDestination> {
-            override fun createFromParcel(parcel: Parcel): PrinterDestination {
-                return when (val type = parcel.readInt()) {
-                    0 -> Pdf
-                    1 -> Usb(
-                        parcel.readString()!!,
-                        parcel.readString(),
-                        parcel.readString(),
-                        parcel.readInt(),
-                        parcel.readInt()
-                    )
-                    2 -> WifiPlaceholder
-                    3 -> BluetoothPlaceholder
-                    else -> throw IllegalArgumentException("Unknown type $type")
-                }
-            }
-
-            override fun newArray(size: Int): Array<PrinterDestination?> = arrayOfNulls(size)
+    val displayName: String
+        get() = when (this) {
+            is Pdf -> "Save as PDF"
+            is SystemPrint -> "System print (Mopria / HP plugin)"
+            is Usb -> productName ?: "USB Printer"
+            is Wifi -> name
+            is Bluetooth -> name
         }
-    }
 }

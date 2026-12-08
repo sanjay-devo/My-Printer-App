@@ -33,7 +33,7 @@ class MainActivity : AppCompatActivity() {
         if (result.resultCode == RESULT_OK) {
             val destination = result.data?.getParcelableExtra<PrinterDestination>("SELECTED_PRINTER")
             if (destination != null) {
-                PrinterManager.selectedPrinter = destination
+                PrinterManager.select(this, destination)
                 updatePrinterUI()
             }
         }
@@ -49,6 +49,7 @@ class MainActivity : AppCompatActivity() {
         )
         
         setContentView(R.layout.activity_main)
+        PrinterManager.load(this)
 
         val main = findViewById<View>(R.id.main)
         val header = findViewById<View>(R.id.header)
@@ -90,28 +91,17 @@ class MainActivity : AppCompatActivity() {
         updatePrinterUI()
     }
 
+    override fun onResume() {
+        super.onResume()
+        updatePrinterUI()
+    }
+
     private fun updatePrinterUI() {
         val tvPrinterName = findViewById<TextView>(R.id.tvSaveAsPdf)
         val ivPrinterIcon = findViewById<ImageView>(R.id.ivSaveAsPdf)
-        
-        when (val destination = PrinterManager.selectedPrinter) {
-            is PrinterDestination.Pdf -> {
-                tvPrinterName.text = getString(R.string.save_as_pdf)
-                ivPrinterIcon.setImageResource(R.drawable.ic_document)
-            }
-            is PrinterDestination.Usb -> {
-                tvPrinterName.text = destination.productName ?: getString(R.string.usb_printers)
-                ivPrinterIcon.setImageResource(R.drawable.ic_usb)
-            }
-            is PrinterDestination.WifiPlaceholder -> {
-                tvPrinterName.text = getString(R.string.wifi_printers)
-                ivPrinterIcon.setImageResource(R.drawable.ic_wifi)
-            }
-            is PrinterDestination.BluetoothPlaceholder -> {
-                tvPrinterName.text = getString(R.string.bluetooth_printers)
-                ivPrinterIcon.setImageResource(R.drawable.ic_bluetooth)
-            }
-        }
+        val destination = PrinterManager.selectedPrinter
+        tvPrinterName.text = destination.displayName
+        ivPrinterIcon.setImageResource(PrinterUi.icon(destination))
     }
 
     private fun handleSelectedUri(uri: android.net.Uri) {

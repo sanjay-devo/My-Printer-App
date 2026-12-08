@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Any USB printer class device -->
+    <usb-device class="7" />
+    <!-- HP LaserJet 1000 / 1005 / 1018 / 1020 (show up before firmware is loaded) -->
+    <usb-device vendor-id="1008" product-id="1303" />
+    <usb-device vendor-id="1008" product-id="4887" />
+    <usb-device vendor-id="1008" product-id="16663" />
+    <usb-device vendor-id="1008" product-id="11031" />
+</resources>

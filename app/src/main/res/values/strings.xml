@@ -12,9 +12,7 @@
     <string name="connect_usb_otg">Connect a printer using a USB OTG adapter and try again.</string>
     <string name="refresh">Refresh</string>
     <string name="scan">Scan</string>
-    <string name="wifi_soon">Wi-Fi printer discovery will be available soon.</string>
-    <string name="bluetooth_soon">Bluetooth printer support will be available soon.</string>
-    <string name="usb_permission_denied">USB permission was not granted.</string>
+            <string name="usb_permission_denied">USB permission was not granted.</string>
     <string name="usb_unsupported_protocol">USB printer detected, but this printer protocol is not supported yet.</string>
     <string name="printer_disconnected">Printer disconnected</string>
     <string name="save_pdf_desc">Save your print job as a PDF file</string>
@@ -30,4 +28,24 @@
     <string name="photo_icon_desc">Photo Icon</string>
     <string name="document_icon_desc">Document Icon</string>
     <string name="secondary_text_color">#6F6263</string>
+    <string name="no_printers_found">No printers found</string>
+    <string name="searching">Searching your Wi-Fi network for printers…</string>
+    <string name="wifi_empty_hint">Make sure the printer and phone are on the same Wi-Fi, or add the printer by its IP address.</string>
+    <string name="bt_empty_hint">Turn on the printer and pair it in Android Bluetooth settings, then tap Refresh.</string>
+    <string name="add_by_ip">Add by IP</string>
+    <string name="system_print">System print</string>
+    <string name="bt_settings">Pair new</string>
+    <string name="printing">Printing</string>
+    <string name="print_done">Sent to printer</string>
+    <string name="print_failed">Printing failed</string>
+    <string name="firmware_needed_title">Printer firmware needed</string>
+    <string name="firmware_needed_msg">%1$s needs its firmware every time it is switched on. It could not be downloaded automatically (no internet?). Connect to the internet and try again, or import the firmware file (sihpXXXX.dl / .img / .tar.gz).</string>
+    <string name="import_firmware">Import file</string>
+    <string name="retry">Retry</string>
+    <string name="cancel">Cancel</string>
+    <string name="paper_size">Paper size</string>
+    <string name="copies">Copies</string>
+    <string name="thermal_width_title">Printer paper width</string>
+    <string name="bluetooth_off">Bluetooth is off. Turn it on and try again.</string>
+    <string name="permission_needed">Permission is needed to find printers.</string>
 </resources>

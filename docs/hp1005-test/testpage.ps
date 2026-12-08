@@ -1,0 +1,23 @@
+%!PS
+/Helvetica-Bold findfont 22 scalefont setfont
+50 770 moveto (My Printer 1.0.1 - HP LaserJet 1005 Test Page) show
+/Helvetica findfont 13 scalefont setfont
+50 740 moveto (Driver: built-in ZjStream (foo2zjs-compatible), 600 x 600 dpi, A4) show
+50 722 moveto (If you can read this on paper, firmware upload + ZJS printing work.) show
+3 setlinewidth 40 40 515 760 rectstroke
+% gradient bar
+0 1 99 { /i exch def i 100 div setgray 50 i 4.5 mul add 600 4.5 60 rectfill } for
+0 setgray
+/Helvetica findfont 11 scalefont setfont
+50 585 moveto (Gray scale 0% .. 100% (dithered)) show
+% circles
+1 setlinewidth
+1 1 20 { /r exch def newpath 300 400 r 6 mul 0 360 arc stroke } for
+% fine lines
+0 1 40 { /k exch def 60 k 5 mul add 100 moveto 60 k 5 mul add 300 lineto stroke } for
+/Times-Roman findfont 10 scalefont setfont
+360 300 moveto (abcdefghijklmnopqrstuvwxyz 0123456789) show
+360 285 moveto (ABCDEFGHIJKLMNOPQRSTUVWXYZ) show
+/Times-Roman findfont 6 scalefont setfont
+360 272 moveto (Small 6pt text should still be sharp at 600 dpi.) show
+showpage
